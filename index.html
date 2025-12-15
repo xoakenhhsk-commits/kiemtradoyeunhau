@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra độ yêu nhanh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e91e63;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .heart-icon {
+            color: #e91e63;
+            font-size: 2rem;
+            margin: 0 10px;
+        }
+        
+        .input-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            border-color: #e91e63;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+        }
+        
+        .heart-connector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .heart-connector i {
+            font-size: 2.5rem;
+            color: #e91e63;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .check-btn {
+            background: linear-gradient(to right, #e91e63, #ff4081);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+        
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.5);
+        }
+        
+        .check-btn:active {
+            transform: translateY(0);
+        }
+        
+        .check-btn i {
+            margin-right: 10px;
+        }
+        
+        .result-section {
+            text-align: center;
+            padding: 30px;
+            background-color: #fff9fb;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border: 2px dashed #ffccd5;
+        }
+        
+        .result-section.show {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-title {
+            font-size: 1.8rem;
+            color: #e91e63;
+            margin-bottom: 20px;
+        }
+        
+        .love-percentage {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #e91e63;
+            margin: 20px 0;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .love-meter {
+            width: 100%;
+            height: 30px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .love-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ffafbd, #e91e63);
+            border-radius: 15px;
+            width: 0%;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .love-message {
+            font-size: 1.3rem;
+            color: #555;
+            margin-top: 20px;
+            font-style: italic;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .love-details {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 15px;
+        }
+        
+        .detail-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .detail-item h4 {
+            color: #e91e63;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .detail-item p {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .reset-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .input-section {
+                flex-direction: column;
+            }
+            
+            .love-percentage {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .love-percentage {
+                font-size: 3rem;
+            }
+            
+            .check-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-heart heart-icon"></i> Kiểm tra độ yêu <i class="fas fa-heart heart-icon"></i></h1>
+            <p>Nhập tên của hai người để kiểm tra mức độ phù hợp trong tình yêu. Kết quả chỉ mang tính chất tham khảo và vui vẻ!</p>
+        </div>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label for="name1"><i class="fas fa-user"></i> Tên người thứ nhất:</label>
+                <input type="text" id="name1" placeholder="Nhập tên của bạn">
+            </div>
+            
+            <div class="heart-connector">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <div class="input-group">
+                <label for="name2"><i class="fas fa-user"></i> Tên người thứ hai:</label>
+                <input type="text" id="name2" placeholder="Nhập tên người ấy">
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <button class="check-btn" id="checkBtn">
+                <i class="fas fa-heartbeat"></i> Kiểm tra độ yêu
+            </button>
+        </div>
+        
+        <div class="result-section" id="resultSection">
+            <h2 class="result-title">Kết quả kiểm tra độ yêu</h2>
+            
+            <div id="namesDisplay" class="names-display"></div>
+            
+            <div class="love-percentage" id="lovePercentage">0%</div>
+            
+            <div class="love-meter">
+                <div class="love-fill" id="loveFill"></div>
+            </div>
+            
+            <div class="love-message" id="loveMessage"></div>
+            
+            <div class="love-details">
+                <div class="detail-item">
+                    <h4><i class="fas fa-comments"></i> Giao tiếp</h4>
+                    <p id="communication">0%</p>
+                </div>
+                <div class="detail-item">
+                    <h4><i class="fas fa-laugh-beam"></i> Sự hài hước</h4>
+                    <p id="humor">0%</p>
+                </div>
+                <div class="detail-item">
+                    <h4><i class="fas fa-hand-holding-heart"></i> Lãng mạn</h4>
+                    <p id="romance">0%</p>
+                </div>
+                <div class="detail-item">
+                    <h4><i class="fas fa-handshake"></i> Đồng điệu</h4>
+                    <p id="compatibility">0%</p>
+                </div>
+            </div>
+            
+            <button class="reset-btn" id="resetBtn">
+                <i class="fas fa-redo"></i> Kiểm tra cặp đôi khác
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Kiểm tra độ yêu nhanh. Kết quả được tạo ngẫu nhiên và chỉ mang tính chất giải trí.</p>
+            <p>Tác Giả: Chau Va Dút</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const name1Input = document.getElementById('name1');
+        const name2Input = document.getElementById('name2');
+        const checkBtn = document.getElementById('checkBtn');
+        const resultSection = document.getElementById('resultSection');
+        const namesDisplay = document.getElementById('namesDisplay');
+        const lovePercentage = document.getElementById('lovePercentage');
+        const loveFill = document.getElementById('loveFill');
+        const loveMessage = document.getElementById('loveMessage');
+        const communication = document.getElementById('communication');
+        const humor = document.getElementById('humor');
+        const romance = document.getElementById('romance');
+        const compatibility = document.getElementById('compatibility');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Love messages based on percentage
+        const loveMessages = {
+            low: [
+                "Có lẽ các bạn cần thêm thời gian để hiểu nhau hơn!",
+                "Mọi chuyện đều có thể thay đổi, đừng nản lòng!",
+                "Tình yêu đôi khi cần thời gian để phát triển."
+            ],
+            medium: [
+                "Hai bạn có tiềm năng trở thành một cặp đôi tốt!",
+                "Tình cảm đang phát triển, hãy nuôi dưỡng nó!",
+                "Một mối quan hệ đầy hứa hẹn!"
+            ],
+            high: [
+                "Hai bạn thực sự dành cho nhau!",
+                "Một cặp đôi hoàn hảo, xứng đôi vừa lứa!",
+                "Tình yêu của hai bạn thật đáng ngưỡng mộ!"
+            ],
+            perfect: [
+                "Hai bạn sinh ra là để dành cho nhau!",
+                "Một tình yêu đích thực và trọn vẹn!",
+                "Không có cặp đôi nào phù hợp hơn hai bạn!"
+            ]
+        };
+        
+        // Calculate love percentage based on names
+        function calculateLove(name1, name2) {
+            // Combine names and convert to lowercase
+            const combinedNames = (name1 + name2).toLowerCase().replace(/\s/g, '');
+            
+            // Create a simple hash from the combined names
+            let hash = 0;
+            for (let i = 0; i < combinedNames.length; i++) {
+                hash = combinedNames.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            
+            // Use the hash to generate a "random" but consistent percentage
+            // This ensures the same names always get the same result
+            let percentage = Math.abs(hash % 101);
+            
+            // Adjust to make higher percentages more common (for fun)
+            percentage = Math.min(100, percentage + Math.floor(Math.random() * 20));
+            
+            return percentage;
+        }
+        
+        // Calculate sub-scores based on the main percentage
+        function calculateSubScores(mainPercentage) {
+            // Each sub-score is based on the main percentage with some variation
+            const variation = 15;
+            
+            return {
+                communication: Math.max(0, Math.min(100, mainPercentage + Math.floor(Math.random() * variation * 2) - variation)),
+                humor: Math.max(0, Math.min(100, mainPercentage + Math.floor(Math.random() * variation * 2) - variation)),
+                romance: Math.max(0, Math.min(100, mainPercentage + Math.floor(Math.random() * variation * 2) - variation)),
+                compatibility: Math.max(0, Math.min(100, mainPercentage + Math.floor(Math.random() * variation * 2) - variation))
+            };
+        }
+        
+        // Get a love message based on percentage
+        function getLoveMessage(percentage) {
+            let messageArray;
+            
+            if (percentage < 30) {
+                messageArray = loveMessages.low;
+            } else if (percentage < 60) {
+                messageArray = loveMessages.medium;
+            } else if (percentage < 90) {
+                messageArray = loveMessages.high;
+            } else {
+                messageArray = loveMessages.perfect;
+            }
+            
+            // Pick a random message from the appropriate array
+            return messageArray[Math.floor(Math.random() * messageArray.length)];
+        }
+        
+        // Display results with animation
+        function displayResults(name1, name2, percentage, subScores) {
+            // Show result section
+            resultSection.classList.add('show');
+            
+            // Display names
+            namesDisplay.innerHTML = `<h3 style="color: #e91e63; margin-bottom: 10px;">${name1} <i class="fas fa-heart" style="color: #e91e63; margin: 0 10px;"></i> ${name2}</h3>`;
+            
+            // Animate percentage counter
+            animateValue(lovePercentage, 0, percentage, 1500);
+            
+            // Animate love meter fill
+            setTimeout(() => {
+                loveFill.style.width = `${percentage}%`;
+            }, 500);
+            
+            // Set love message
+            loveMessage.textContent = getLoveMessage(percentage);
+            
+            // Animate sub-scores
+            setTimeout(() => {
+                animateValue(communication, 0, subScores.communication, 1000);
+                animateValue(humor, 0, subScores.humor, 1000);
+                animateValue(romance, 0, subScores.romance, 1000);
+                animateValue(compatibility, 0, subScores.compatibility, 1000);
+            }, 1000);
+        }
+        
+        // Animate value counting up
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + "%";
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Reset the form
+        function resetForm() {
+            name1Input.value = '';
+            name2Input.value = '';
+            resultSection.classList.remove('show');
+            loveFill.style.width = '0%';
+            
+            // Set focus to first input
+            name1Input.focus();
+        }
+        
+        // Validate inputs
+        function validateInputs() {
+            const name1 = name1Input.value.trim();
+            const name2 = name2Input.value.trim();
+            
+            if (!name1 || !name2) {
+                alert('Vui lòng nhập tên của cả hai người!');
+                return false;
+            }
+            
+            if (name1 === name2) {
+                alert('Vui lòng nhập hai tên khác nhau!');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Event Listeners
+        checkBtn.addEventListener('click', () => {
+            if (!validateInputs()) return;
+            
+            const name1 = name1Input.value.trim();
+            const name2 = name2Input.value.trim();
+            
+            // Calculate love percentage
+            const percentage = calculateLove(name1, name2);
+            
+            // Calculate sub-scores
+            const subScores = calculateSubScores(percentage);
+            
+            // Display results
+            displayResults(name1, name2, percentage, subScores);
+            
+            // Scroll to results
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Allow Enter key to trigger check
+        name2Input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkBtn.click();
+            }
+        });
+        
+        resetBtn.addEventListener('click', resetForm);
+        
+        // Initialize with some sample names for demo
+        window.addEventListener('DOMContentLoaded', () => {
+            name1Input.value = "Minh";
+            name2Input.value = "Lan";
+        });
+    </script>
+</body>
+</html>
